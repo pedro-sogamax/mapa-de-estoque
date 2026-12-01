@@ -242,8 +242,11 @@ fabricantes:
     comprador: *yuri
     contatos: {emails: [nr.nelson@marjanfarma.com.br], copia: [yuritoso@sogamax.com.br], canais: [email]}
 
+  # DESATIVADO em 01/12/2026 (Pedro): desde 30/11 o relatorio do 47658 vinha sem nenhum
+  # produto, e nao vamos mais trabalhar com esse codigo. Reativar e trocar por `true`.
   - nome: MEDQUIMICA
     codigo: 47658           # MEDQUIMICA INDUSTRIA FARMACEUTICA
+    ativo: false
     dias_semana: [segunda]
     comprador: *yuri
     contatos: {emails: [thiagodomingues@lupin.com], copia: [yuritoso@sogamax.com.br], canais: [email]}
@@ -277,10 +280,10 @@ fabricantes:
     comprador: *yuri
     contatos: {emails: [leandro.braga@superarx.com.br], copia: [yuritoso@sogamax.com.br], canais: [email]}
 
+  # O 21411 (TORRENT - RX - BARUERI) saiu em 01/12/2026: sumiu da lista do Geweb entre
+  # 23 e 30/11, e nao vamos mais trabalhar com ele. Fica so Extrema.
   - nome: TORRENT
-    codigos:
-      - 21411               # TORRENT DO BRASIL LTDA (RX)
-      - 54843               # TORRENT DO BRASIL LTDA (RX)
+    codigo: 54843           # TORRENT DO BRASIL - RX - (EXTREMA - MG)
     dias_semana: [segunda]
     comprador: *yuri
     contatos: {emails: [renato@torrent.com.br], copia: [yuritoso@sogamax.com.br], canais: [email]}

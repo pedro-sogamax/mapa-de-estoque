@@ -3,6 +3,17 @@
 Mudanças relevantes para quem opera ou mantém o Mapa de Estoque, da mais recente para a mais
 antiga. O detalhe de cada uma está no histórico do git.
 
+## 2026-12-01
+
+- Relatório que volta do Geweb só com o cabeçalho, sem nenhum produto, passa a ser "sem
+  dados": não é enviado ao fornecedor, o alerta da rodada o nomeia e o mensal fica dado como
+  entregue. Antes, a formatação recusava e o bruto vazio era enviado no lugar — aconteceu
+  com a MEDQUIMICA em 30/11 e 01/12.
+- A MEDQUIMICA (47658) foi desativada, e a TORRENT segue só com o 54843 (Extrema): o 21411
+  (Barueri) sumiu da lista do Geweb entre 23 e 30/11. Não vamos mais trabalhar com esses dois
+  códigos. São 47 laboratórios ativos; a segunda passa a 46 semanais, e o pior caso (mensal
+  atrasado recuperado numa segunda) a 93, dentro da cota de 95.
+
 ## 2026-10-26
 
 - A tarefa agendada roda sem janela, pelo novo `executar-oculto.vbs`. Na primeira rodada real,

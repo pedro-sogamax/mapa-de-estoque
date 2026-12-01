@@ -514,7 +514,7 @@ def carregar_config(headless_override: bool | None = None) -> Config:
         whatsapp_token=os.getenv("ZAPI_TOKEN", "").strip(),
         whatsapp_client_token=os.getenv("ZAPI_CLIENT_TOKEN", "").strip(),
         intervalo_envio_s=float(_ler_int("INTERVALO_ENVIO_S", 5)),
-        # Limites de seguranca. Os padroes ja protegem quem nao mexer no .env: sao 48
+        # Limites de seguranca. Os padroes ja protegem quem nao mexer no .env: sao 47
         # laboratorios reais, e a Locaweb aceita 100 mensagens/hora por caixa.
         # O teto cobre o pior caso legitimo: o mensal atrasado recuperado num dia de envio
         # semanal, que soma as duas levas. Com uma caixa SMTP so, esse pior caso ja encosta

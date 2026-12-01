@@ -33,6 +33,15 @@ class FormatacaoFalhou(Exception):
     """O arquivo baixado nao tem a cara do relatorio Compras/Vendas por Produto."""
 
 
+class RelatorioVazio(FormatacaoFalhou):
+    """O relatorio veio so com o cabecalho: o fabricante nao tem nenhum produto no filtro.
+
+    Nao e defeito do arquivo, e sim a mesma situacao do "nao ha registros" do Geweb, por
+    outro caminho. Em 30/11/2026 o relatorio da MEDQUIMICA passou a vir sem o unico produto
+    que tinha, e o bruto so com cabecalho foi enviado a industria duas vezes.
+    """
+
+
 # O Geweb nao fecha a tag <table>, entao nada de procurar a tabela: varremos linha a linha.
 _LINHA = re.compile(r"<tr\b.*?</tr>", re.S | re.I)
 _CELULA = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.S | re.I)
@@ -94,7 +103,7 @@ def ler_relatorio(origem: Path) -> tuple[list[str], list[list[str]]]:
 
     cabecalho, dados = linhas[0], linhas[1:]
     if not dados:
-        raise FormatacaoFalhou(f"{origem.name} tem cabecalho mas nenhuma linha de produto.")
+        raise RelatorioVazio(f"{origem.name} tem cabecalho mas nenhuma linha de produto.")
 
     fora_do_padrao = [i for i, linha in enumerate(dados, start=2) if len(linha) != len(cabecalho)]
     if fora_do_padrao:

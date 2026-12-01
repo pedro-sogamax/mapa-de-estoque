@@ -42,7 +42,7 @@ from src.config import (
     nome_do_comprador,
 )
 from src.estado import EstadoDaAgenda
-from src.formatador import caminho_formatado, formatar
+from src.formatador import RelatorioVazio, caminho_formatado, formatar
 from src.geweb.relatorio_page import RelatorioComprasVendas, RelatorioSemDados
 from src.geweb.seletores import SeletoresIncompletos
 from src.geweb.session import sessao_geweb
@@ -108,10 +108,15 @@ def _formatar(arquivo: Path, cfg: Config) -> tuple[Path | None, str | None]:
 
     Falhar aqui nao derruba a tarefa: o .xls do Geweb ja esta salvo e continua sendo um
     arquivo valido para enviar. O operador ve o aviso no resumo e formata esse a mao.
+
+    A excecao e o relatorio sem nenhum produto (RelatorioVazio), que sobe para quem chamou:
+    o bruto so com cabecalho nao e um arquivo para mandar a industria.
     """
     destino = caminho_formatado(arquivo, cfg.download_dir, cfg.formatado_dir)
     try:
         formatado = formatar(arquivo, destino)
+    except RelatorioVazio:
+        raise
     except Exception as erro:
         log.warning("    AVISO: formatacao falhou (%s). O arquivo bruto esta em %s", erro, arquivo)
         log.debug("Detalhe da falha ao formatar %s", arquivo, exc_info=True)
@@ -203,8 +208,12 @@ def extrair_todos(
                         aviso=aviso,
                     )
                 )
-            except RelatorioSemDados as erro:
+            except (RelatorioSemDados, RelatorioVazio) as erro:
                 sequencia.devolver(numero)
+                if isinstance(erro, RelatorioVazio):
+                    # O bruto existe, mas so com cabecalho: nao fica em disco parecendo
+                    # um relatorio que saiu e ficou por formatar.
+                    _descartar_bruto(arquivo, cfg.download_dir)
                 log.warning("    SEM DADOS: %s", erro)
                 # O Geweb respondeu, so nao havia movimento. Insistir todo dia so faria ruido.
                 _registrar_entrega(estado, tarefa)
